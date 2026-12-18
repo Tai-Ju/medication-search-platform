@@ -1,0 +1,21 @@
+# 機密設定
+.env
+.env.*
+!.env.example
+docker.env
+# 相依套件與建置產物
+node_modules/
+dist/
+__pycache__/
+# 資料（自行下載，不進 repo）
+backup/
+logs/
+gov_rawdata/
+who_atc/
+cases/
+examples/
+*.csv
+*.gz
+*.sqlite
+!查詢系統/frontend/public/案件藥品清單_匯入範例.xlsx
+.DS_Store

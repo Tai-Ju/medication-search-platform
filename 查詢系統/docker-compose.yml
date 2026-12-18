@@ -1,0 +1,72 @@
+name: search_systemv2
+
+services:
+  mongodb:
+    image: mongo:4.4
+    container_name: med-mongodb
+
+    ports:
+      - "127.0.0.1:2700:27017"
+
+    # 本機這份資料沒有開帳號。不要把密碼寫在這個檔。
+    # 換一台機器、要開帳號時，複製 docker-compose.override.example.yml
+    # 成 docker-compose.override.yml，密碼只放在那份不提交的檔。
+
+    volumes:
+      # 不要掛查詢系統\mongodb_data。那個連結和正在用的 med-search-mongo 是同一批檔案。
+      # 這裡用另一個空資料夾，避免 docker compose up 和 27018 同時寫壞資料。
+      - ./mongodb_compose_data:/data/db
+
+      # 將整個專案掛進 MongoDB 容器，方便查看或執行匯入檔
+      - ./:/workspace
+
+    restart: always
+
+    healthcheck:
+      test:
+        ["CMD", "mongo", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  backend:
+    container_name: search_systemV2-backend
+
+    build:
+      context: ./backend
+
+    ports:
+      - "8503:5000"
+
+    env_file:
+      - ./backend/.env
+
+    volumes:
+      # 將整個 search_systemV2 專案掛到容器內
+      - ./:/workspace
+
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+    restart: always
+
+  frontend:
+    container_name: search_systemV2-frontend
+
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+
+    ports:
+      - "8502:80"
+
+    volumes:
+      # 將整個 search_systemV2 專案掛到容器內
+      - ./:/workspace
+
+    depends_on:
+      - backend
+
+    restart: always

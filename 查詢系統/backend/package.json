@@ -1,0 +1,21 @@
+{
+  "name": "search-system-backend",
+  "private": true,
+  "description": "查詢系統後端：登入、ICD、LOINC、健保藥與 WHO ATC",
+  "scripts": {
+    "start": "node src/server.js",
+    "db:import-rxnorm": "node scripts/import_rxnorm_dailymed.js",
+    "db:import-rxnorm-clinical": "node scripts/import_rxnorm_clinical.js",
+    "db:sync-dictionary": "node scripts/sync_dictionary_csv.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "jszip": "^3.10.1",
+    "mongoose": "^8.9.5"
+  }
+}

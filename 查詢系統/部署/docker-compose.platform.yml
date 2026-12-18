@@ -1,0 +1,32 @@
+# 用藥查詢平台：Docker 啟動
+#   第一次：雙擊「改用Docker啟動.cmd」
+#   之後：Docker Desktop 開著就會自己起來（restart: always），不用開視窗
+name: medication-platform
+
+services:
+  platform:
+    build:
+      context: .
+      dockerfile: Dockerfile.platform
+    image: medication-platform:latest
+    container_name: medication-platform
+    restart: always
+    env_file:
+      - ../backend/.env
+      - ./docker.env
+    environment:
+      # 資料庫是原本的 med-search-mongo 容器，兩個容器在 medplatform 網路互連
+      MONGO_URI: mongodb://med-search-mongo:27017/search_system_db
+      PORT: "8603"
+      PYTHON_PATH: /usr/bin/python3
+    ports:
+      - "8603:8603"
+    volumes:
+      # 整個「合併」資料夾：查詢系統（程式、畫面）＋藥物字典（學術部格式匯出要用）
+      - ../..:/work/合併
+    networks:
+      - medplatform
+
+networks:
+  medplatform:
+    external: true

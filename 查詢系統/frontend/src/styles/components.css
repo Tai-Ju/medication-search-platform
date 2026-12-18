@@ -1,0 +1,35 @@
+.code-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0 16px;
+  flex-wrap: wrap;
+}
+
+.code-tab {
+  appearance: none;
+  border: 1px solid #cfdcf4;
+  background: #ffffff;
+  color: #53709d;
+  border-radius: 999px;
+  padding: 10px 18px;
+  min-width: 74px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(64, 95, 150, 0.06);
+}
+
+.code-tab:hover {
+  border-color: #8bb0ff;
+  color: #2f5fd0;
+  transform: translateY(-1px);
+}
+
+.code-tab.active {
+  background: linear-gradient(135deg, #5f8ff6 0%, #3f72e6 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 10px 20px rgba(63, 114, 230, 0.2);
+}

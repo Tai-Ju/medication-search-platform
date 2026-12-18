@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+
+# 政府原始檔：update_sources.py 會自動下載
+gov_rawdata/
+
+# 可重新產生的輸出
+medication_dictionary.csv
+medication_license_atc.csv
+medication_build_report.json
+fda43_許可證成分數統計.xlsx
+*_藥品清單_*.xlsx
+
+# WHO ATC/DDD Index：執行 who_atc_scraper.py 產生
+who_atc/
+
+# 另一個專案包（健保開放資料監控 MVP），不放進本 repo
+medication_mapping/
+medication_mapping.zip
+
+# Excel 開啟中的暫存檔
+~$*
+
+# 實際案件資料（輸入檔、維護檔、輸出）：存在共用磁碟，不進 repo。格式範例放 examples/
+cases/
+
+# 範例執行時產生的維護檔
+*_藥物清單搜尋維護檔.xlsx

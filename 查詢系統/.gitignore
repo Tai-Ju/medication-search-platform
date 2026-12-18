@@ -1,0 +1,5 @@
+backend/.env
+backend/logs/
+backend/backup/
+mongodb_compose_data/
+docker-compose.override.yml
